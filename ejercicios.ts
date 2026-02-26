@@ -1,95 +1,103 @@
-// EJERCICIO CONVERSIONES DE TEMPERATURA #2
+//ejercicio numero 1
 
+class Persona {
+    public nombre: string;
+    public apellido: string;
+    public telefono: string;
+    public correo: string;
+    private codIdentificacion: string;
 
-// CLASE
-class Temperatura {
-
-    // ATRIBUTOS
-    valor: number;
-    escala: string;
-
-    // CONSTRUCTOR
-    constructor(valor: number, escala: string) {
-        this.valor = valor;
-        this.escala = escala;
-    }
-
-    // METODO
-    convertir(): void {
-
-        if (this.escala === "F-C") {
-            let r = (this.valor - 32) * 5 / 9;
-            console.log(`${this.valor}°F = ${r.toFixed(2)}°C`);
-        }
-
-        if (this.escala === "C-F") {
-            let r = (this.valor * 9 / 5) + 32;
-            console.log(`${this.valor}°C = ${r.toFixed(2)}°F`);
-        }
-
-        if (this.escala === "K-F") {
-            let r = (this.valor - 273.15) * 9 / 5 + 32;
-            console.log(`${this.valor}K = ${r.toFixed(2)}°F`);
-        }
-
-        if (this.escala === "K-C") {
-            let r = this.valor - 273.15;
-            console.log(`${this.valor}K = ${r.toFixed(2)}°C`);
-        }
-    }
-}
-
-// OBJETOS
-let temp1 = new Temperatura(90, "F-C");
-let temp2 = new Temperatura(25, "C-F");
-let temp3 = new Temperatura(300, "K-F");
-let temp4 = new Temperatura(280, "K-C");
-
-temp1.convertir();
-temp2.convertir();
-temp3.convertir();
-temp4.convertir();
-
-
-
-
-// EJERCICIO SISTEMA DE SANCIONES #4
-// ====================================
-
-// CLASE
-class Sancion {
-
-    nombre: string;
-    infraccion: string;
-    multa: number;
-
-    // CONSTRUCTOR
-    constructor(nombre: string, infraccion: string) {
+    constructor(nombre: string, apellido: string, telefono: string, correo: string, codIdentificacion: string) {
         this.nombre = nombre;
-        this.infraccion = infraccion;
-        this.multa = 0;
-    }
-
-    // METODO
-    calcular(): void {
-
-        if (this.infraccion === "Llegada tardía") this.multa = 1;
-        if (this.infraccion === "Caminar en horas de clase") this.multa = 3;
-        if (this.infraccion === "Vestimenta inapropiada") this.multa = 5;
-        if (this.infraccion === "Mal uso de instalaciones") this.multa = 10;
-
-        console.log("Estudiante:", this.nombre);
-        console.log("Infracción:", this.infraccion);
-        console.log("Total a pagar: $" + this.multa);
-        console.log("---------------------------");
+        this.apellido = apellido;
+        this.telefono = telefono;
+        this.correo = correo;
+        this.codIdentificacion = codIdentificacion;
     }
 }
 
-// OBJETOS
-let est1 = new Sancion("Carlos Garcia", "Llegada tardía");
-let est2 = new Sancion("Maria Lopez", "Vestimenta inapropiada");
-let est3 = new Sancion("Jose Perez", "Mal uso de instalaciones");
+const persona1 = new Persona(
+    "Carlos",
+    "Garcia",
+    "7777-8888",
+    "carlos@gmail.com",
+    "ID12345"
+);
 
-est1.calcular();
-est2.calcular();
-est3.calcular();
+// Imprimir atributos (sin métodos)
+console.log("Nombre:", persona1.nombre);
+console.log("Apellido:", persona1.apellido);
+console.log("Teléfono:", persona1.telefono);
+console.log("Correo:", persona1.correo);
+
+
+
+//ejercicio numero 2
+
+class Producto {
+    public nombre: string;
+    public precio: number;
+    public cantidad: number;
+
+    constructor(nombre: string, precio: number, cantidad: number) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.cantidad = cantidad;
+    }
+
+    calcularPago(descuento: number): void {
+        let subtotal = this.precio * this.cantidad;
+        let montoDescuento = subtotal * (descuento / 100);
+        let iva = (subtotal - montoDescuento) * 0.13;
+        let total = subtotal - montoDescuento + iva;
+
+        console.log("****Cantidad de producto:", this.cantidad, "*****");
+        console.log("****Precio: $", this.precio, "*****");
+        console.log("****Descuento: $", montoDescuento.toFixed(2), "*****");
+        console.log("****Iva: $", iva.toFixed(2), "*****");
+        console.log("****Total a pagar: $", total.toFixed(2), "*****");
+    }
+}
+
+
+//ejercicio numero 3
+
+
+class EdadPersona {
+    public fechaNacimiento: Date;
+
+    constructor(fechaNacimiento: string) {
+        this.fechaNacimiento = new Date(fechaNacimiento);
+    }
+
+    calcularEstado(): void {
+        const hoy = new Date();
+        let edad = hoy.getFullYear() - this.fechaNacimiento.getFullYear();
+
+        const mes = hoy.getMonth() - this.fechaNacimiento.getMonth();
+        if (mes < 0 || (mes === 0 && hoy.getDate() < this.fechaNacimiento.getDate())) {
+            edad--;
+        }
+
+        let estado: string;
+
+        if (edad >= 0 && edad <= 2) {
+            estado = "Bebé";
+        } else if (edad > 2 && edad <= 10) {
+            estado = "Niño/Niña";
+        } else if (edad > 10 && edad <= 14) {
+            estado = "Pre-adolescente";
+        } else if (edad > 14 && edad <= 17) {
+            estado = "Adolescente";
+        } else if (edad >= 18 && edad <= 30) {
+            estado = "Joven";
+        } else if (edad > 30 && edad <= 50) {
+            estado = "Adulto";
+        } else {
+            estado = "Adulto mayor";
+        }
+
+        console.log("Edad:", edad);
+        console.log("Estado:", estado);
+    }
+}
